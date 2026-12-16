@@ -1,14 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Nicholas Q Zou</title>
 <link rel="icon" href="crab.png" type="image/png" sizes="144x144">
 <style>
+  /* Web-font copies (SIL Open Font License, from Google Fonts) for devices that
+     don't have the originals: iPhones and Android phones lack Brush Script MT,
+     and Macs lack Garamond. Windows and Mac keep using Brush Script MT. */
+  @font-face {
+    font-family: 'Damion';
+    src: url(fonts/damion.woff2) format('woff2');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'EB Garamond';
+    src: url(fonts/ebgaramond.woff2) format('woff2');
+    font-display: swap;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   body {
     zoom: 160%;
     background-color: rgb(255, 249, 246);
-    font-family: 'Brush Script MT', cursive;
+    font-family: 'Brush Script MT', 'Damion', cursive;
     transition: background-color 0.4s ease, color 0.4s ease;
     margin: 0;
     padding: 0;
@@ -56,7 +77,7 @@
   .tablinks {
     transition: background-color 0.4s ease, color 0.4s ease;
     cursor: pointer;
-    font-family: 'Brush Script MT', cursive;
+    font-family: 'Brush Script MT', 'Damion', cursive;
     font-size: 16px;
     padding: 6px 14px;
   }
@@ -79,12 +100,36 @@
     border-radius: 4px;
     display: flex;
     align-items: center;
-    font-family: 'Brush Script MT', cursive;
+    font-family: 'Brush Script MT', 'Damion', cursive;
     font-size: 16px;
   }
 
-  .game-btn:hover {
-    background: #3a3a3a;
+  @media (hover: hover) {
+    .game-btn:hover {
+      background: #3a3a3a;
+    }
+  }
+
+  .game-row {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .game-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 0 0 160px;
+  }
+
+  #projects a {
+    color: #2e7d32;
+  }
+
+  body.darkmode #projects a {
+    color: #8fd694;
   }
 
   #page-center {
@@ -135,6 +180,91 @@
   #right-inner {
     width: 700px;
   }
+
+  /* Side by side needs about 1940px of screen at this zoom. On narrower
+     screens (laptops, MacBooks) the "more" panel opens below instead, so
+     nothing gets pushed off the left edge. */
+  @media (max-width: 1939px) {
+    #layout-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #about-col {
+      flex: none;
+      width: 360px;
+    }
+
+    #right-panel {
+      max-width: none;
+      max-height: 0;
+      transition: max-height 0.6s ease, opacity 0.5s ease;
+    }
+
+    #right-panel.expanded {
+      max-width: none;
+      max-height: 2500px;
+    }
+  }
+
+  /* Smaller laptop windows and tablets: scale down so the page fits. */
+  @media (max-width: 1215px) {
+    body {
+      zoom: 125%;
+    }
+  }
+
+  /* Phones and narrow windows: no zoom, everything fills the width. */
+  @media (max-width: 959px) {
+    body {
+      zoom: 100%;
+    }
+
+    #darkmode-btn {
+      position: absolute;
+    }
+
+    #page-center {
+      padding: 56px 16px 30px;
+    }
+
+    #layout-row {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    #about-col {
+      flex: none;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    #right-panel,
+    #right-inner {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .game-row {
+      flex-direction: column;
+    }
+
+    .game-list {
+      flex: none;
+      width: 100%;
+    }
+
+    .game-view {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 400px) {
+    #profile-pic {
+      width: 120px !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -150,20 +280,20 @@
       <!-- Header: name + photo -->
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <div>
-          <h1 style="margin: 0; font-size: 25px;">Nicholas <span style="position: relative; display: inline-block;">Q<a href="https://www.x.com/shpeediry" style="position: absolute; left: 50%; transform: translateX(-50%); top: 100%; line-height: 1;"><img src="twitter1.png" width="32" height="28"></a></span> Zou</h1>
+          <h1 style="margin: 0; font-size: 25px;">Nicholas <span style="position: relative; display: inline-block;">Q<a href="https://www.x.com/shpeediry" style="position: absolute; left: 50%; transform: translateX(-50%); top: 100%; line-height: 1;"><img src="twitter1.png" width="32" height="28" alt="X (Twitter)"></a></span> Zou</h1>
           <p style="font-size: 11px; margin: 4px 0 0 0;">zoun1@tcnj.edu</p>
           <button id="more-btn" onclick="toggleMore()">more</button>
           
           
         </div>
-        <img src="pic.png" alt="photo" style="width: 150px; height: auto; object-fit: cover; border-radius: 50%;">
+        <img id="profile-pic" src="pic.png" alt="Nicholas Zou" style="width: 150px; height: auto; object-fit: cover; border-radius: 50%;">
       </div>
 
       <!-- Info box -->
       <div class="box">
         <p style="margin: 4px 0;">Data Science undergrad @ TCNJ</p>
         <p style="margin: 4px 0;">Marvel Rivals player for Team Liquid</p>
-        <p style="font-family: Garamond, serif; font-size: 16px; margin-top: 10px;">
+        <p style="font-family: Garamond, 'EB Garamond', serif; font-size: 16px; margin-top: 10px;">
           Hi! I'm currently a Data Science undergraduate at The College of New Jersey. <br>
           I'm also a professional e-sports player for Team Liquid and have hit rank 1 in Marvel Rivals,
           Overwatch, and Deadlock.
@@ -193,8 +323,8 @@
           <img src="envy.png" style="width: 18px; height: 18px; margin-right: 6px;">
           <p style="margin: 4px 0 12px;">rank 1 on:</p>
 
-          <div style="display: flex; flex-direction: row; gap: 20px; align-items: flex-start;">
-            <div style="display: flex; flex-direction: column; gap: 8px; flex: 0 0 160px;">
+          <div class="game-row">
+            <div class="game-list">
               <p class="game-btn" onclick="selectGame('mr')" id="btn-mr">
                 <img src="mrlogo.jpg" style="width: 18px; height: 18px; margin-right: 6px;"> marvel rivals
               </p>
@@ -205,7 +335,7 @@
                 <img src="owlogo.png" style="width: 18px; height: 18px; margin-right: 6px;"> overwatch
               </p>
             </div>
-            <div style="flex: 1; min-height: 180px; border: 1px solid #444; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+            <div class="game-view" style="flex: 1; min-height: 180px; border: 1px solid #444; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
               <span id="game-placeholder" style="color: #888; font-size: 13px;">← click a game!</span>
               <img id="img-mr" src="mr.png" alt="marvel rivals" style="display:none; width:100%; height:auto;">
               <img id="img-lock" src="lock.png" alt="deadlock" style="display:none; width:50%; height:auto;">
@@ -234,7 +364,9 @@
 
         <div id="projects" class="tabcontent">
           <h3>projects</h3>
-          <p>Forthcoming!</p>
+          <p><a href="https://arena.nicholaszou.com" target="_blank" rel="noopener">Stockfish Arena</a><br>
+            Pit two Stockfish engines against each other at any rating from 100 to 3000,
+            run whole matches, and replay every game move by move.</p>
         </div>
 
       </div>
