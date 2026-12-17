@@ -7,12 +7,19 @@
 <title>Nicholas Q Zou</title>
 <link rel="icon" href="crab.png" type="image/png" sizes="144x144">
 <style>
-  /* Web-font copies (SIL Open Font License, from Google Fonts) for devices that
-     don't have the originals: iPhones and Android phones lack Brush Script MT,
-     and Macs lack Garamond. Windows and Mac keep using Brush Script MT. */
+  /* Fonts are bundled with the site (SIL Open Font License, from Google
+     Fonts) so every device shows the same thing: Kalam for the handwriting,
+     and EB Garamond for Macs and phones, which don't have Garamond. */
   @font-face {
-    font-family: 'Damion';
-    src: url(fonts/damion.woff2) format('woff2');
+    font-family: 'Kalam';
+    src: url(fonts/kalam-regular.woff2) format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Kalam';
+    src: url(fonts/kalam-bold.woff2) format('woff2');
+    font-weight: 700;
     font-display: swap;
   }
   @font-face {
@@ -29,7 +36,7 @@
   body {
     zoom: 160%;
     background-color: rgb(255, 249, 246);
-    font-family: 'Brush Script MT', 'Damion', cursive;
+    font-family: 'Kalam', cursive;
     transition: background-color 0.4s ease, color 0.4s ease;
     margin: 0;
     padding: 0;
@@ -77,7 +84,7 @@
   .tablinks {
     transition: background-color 0.4s ease, color 0.4s ease;
     cursor: pointer;
-    font-family: 'Brush Script MT', 'Damion', cursive;
+    font-family: 'Kalam', cursive;
     font-size: 16px;
     padding: 6px 14px;
   }
@@ -100,7 +107,7 @@
     border-radius: 4px;
     display: flex;
     align-items: center;
-    font-family: 'Brush Script MT', 'Damion', cursive;
+    font-family: 'Kalam', cursive;
     font-size: 16px;
   }
 
