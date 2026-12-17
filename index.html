@@ -133,6 +133,7 @@
   }
 
   #page-center {
+    container-type: inline-size;
     display: flex;
     justify-content: center;
     width: 100%;
@@ -177,22 +178,47 @@
     opacity: 1;
   }
 
+  /* The panel takes whatever room is left to the right of the bio (up to
+     700px), so it never pushes the bio off the left edge of the screen. */
   #right-inner {
-    width: 700px;
+    width: min(700px, calc(100cqw - 400px));
+    container-type: inline-size;
   }
 
-  /* Side by side needs about 1940px of screen at this zoom. On narrower
-     screens (laptops, MacBooks) the "more" panel opens below instead, so
-     nothing gets pushed off the left edge. */
-  @media (max-width: 1939px) {
+  @container (max-width: 520px) {
+    .game-row {
+      flex-direction: column;
+    }
+
+    .game-list {
+      flex: none;
+      width: 100%;
+    }
+
+    .game-view {
+      width: 100%;
+    }
+  }
+
+  /* Smaller laptop screens: scale down so the panel still fits beside the bio. */
+  @media (max-width: 1407px) {
+    body {
+      zoom: 125%;
+    }
+  }
+
+  @media (max-width: 1099px) {
+    body {
+      zoom: 100%;
+    }
+  }
+
+  /* Phones and narrow windows: no room beside the bio, so the panel
+     opens below it and everything fills the width. */
+  @media (max-width: 879px) {
     #layout-row {
       flex-direction: column;
       align-items: flex-start;
-    }
-
-    #about-col {
-      flex: none;
-      width: 360px;
     }
 
     #right-panel {
@@ -204,20 +230,6 @@
     #right-panel.expanded {
       max-width: none;
       max-height: 2500px;
-    }
-  }
-
-  /* Smaller laptop windows and tablets: scale down so the page fits. */
-  @media (max-width: 1215px) {
-    body {
-      zoom: 125%;
-    }
-  }
-
-  /* Phones and narrow windows: no zoom, everything fills the width. */
-  @media (max-width: 959px) {
-    body {
-      zoom: 100%;
     }
 
     #darkmode-btn {
@@ -242,6 +254,10 @@
     #right-panel,
     #right-inner {
       width: 100%;
+    }
+
+    #layout-row {
+      gap: 30px;
     }
   }
 
